@@ -1,0 +1,11 @@
+<h2>Log In</h2>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Log In</button>
+</form>
+
+<p>
+    اگر هنوز حساب کاربری ندارید، <a href="{% url 'admin:index' %}">از ادمین یک کاربر جدید بسازید</a>.
+</p>

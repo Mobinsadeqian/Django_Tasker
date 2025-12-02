@@ -1,0 +1,20 @@
+<h1>تیم‌های من</h1>
+<hr>
+
+{% if user.is_authenticated %}
+    <p>خوش آمدی، {{ user.username }}!</p>
+{% endif %}
+
+
+{% for team in teams %}
+    <div style="border: 1px solid #ccc; padding: 10px; margin-bottom: 10px;">
+        <h2>{{ team.name }}</h2>
+        <p>{{ team.description }}</p>
+        <p>مالک: {{ team.owner.username }}</p>
+        <a href="#">مشاهده بردها</a>
+    </div>
+{% empty %}
+    <p>شما هنوز عضو تیمی نیستید.</p>
+{% endfor %}
+
+<p><a href="{% url 'login' %}">خروج</a></p>
